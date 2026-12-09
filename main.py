@@ -38,10 +38,12 @@ def check(spoken):
 
 def main():
     stats = measure(__file__)
+    margin = stats["functions"] - stats["imports"]
+    assert margin > 0, "the bot must beat the rotation, or there is no joke"
     spoken = confess(stats)
     check(spoken)
     print(spoken)
-    print(f"[self-check] {stats['functions']} functions, {stats['imports']} imports, {len(spoken)} chars")
+    print(f"[self-check] {stats['functions']} functions, {stats['imports']} imports, {margin} minute margin, {len(spoken)} chars")
     out = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if out:
         target = Path(out) / "entry.txt"
